@@ -27,6 +27,7 @@ const ProfilePage = () => {
               Download App Now!
             </button>
           </div>
+          
           <div className="w-[28%]">
             <img
               src={bannerImage}
