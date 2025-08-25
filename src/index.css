@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Gilroy:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@layer utilities {
+  .clip-polygon-angled-left {
+    clip-path: polygon(0 0, 70% 0, 0 290%, 0% 80%);
+  }
+}
