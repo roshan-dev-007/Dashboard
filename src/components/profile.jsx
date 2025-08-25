@@ -20,6 +20,7 @@ const ProfilePage = () => {
             <h2 className="text-3xl font-bold leading-snug">
               Pay ₹1/month* for the QPay POS Device
             </h2>
+            
             <p className="text-lg mt-2 opacity-90">
               One device for accepting all modes of payments
             </p>
@@ -27,7 +28,7 @@ const ProfilePage = () => {
               Download App Now!
             </button>
           </div>
-          
+
           <div className="w-[28%]">
             <img
               src={bannerImage}
