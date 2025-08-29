@@ -1,32 +1,46 @@
 import React, { useState } from "react";
 import QRCode from "react-qr-code";
-import { Download, Share2, Copy, ChevronRight, CheckCircle2 } from "lucide-react";
+import { Download, Share2, Copy, ChevronRight, CheckCircle2, ChevronDown } from "lucide-react";
 import qpayLogo from "../assets/logo.png";
 
 function ManagerQr() {
   const [activeSection, setActiveSection] = useState("active");
+  const [showDropdown, setShowDropdown] = useState(null);
+  const [selectedStatus, setSelectedStatus] = useState(null); // Fixed destructuring
 
   const activeQrData = [
     {
-      id: "QR001",
+      id: "Q201946579",
       title: "All Marketing Sales",
-      description: "MS19030415533164B980231",
+      description: "MS190304115533164B980231",
       terminal: "Terminal 1",
     },
     {
-      id: "QR002",
+      id: "Q201946579",
       title: "All Marketing Sales",
-      description: "MS19030415533164B980231",
+      description: "MS190304115533164B980231",
       terminal: "Terminal 2",
+    },
+    {
+      id: "Q201946579",
+      title: "All Marketing Sales",
+      description: "MS190304115533164B980231",
+      terminal: "Terminal 3",
     },
   ];
 
   const requestQrData = [
     {
-      id: "QR003",
-      title: "New Branch Request",
-      description: "REQ19030415533164B980999",
-      terminal: "Pending Terminal",
+      id: "Q201946579",
+      title: "All Marketing Sales",
+      description: "MS190304115533164B980231",
+      terminal: "Terminal 3",
+      status: "Request Accepted",
+    },
+    {
+      id: "All Marketing Sales",
+      title: "45, Bharathi Nagar, VOC Port Authority, Tuticorin, 628004",
+      description: "Requested on 26.04.2022",
       status: "Request Accepted",
     },
   ];
@@ -34,6 +48,8 @@ function ManagerQr() {
   const getDisplayedData = () => {
     return activeSection === "active" ? activeQrData : requestQrData;
   };
+
+  const statusOptions = ["QR Request Accepted", "Awaiting Production", "Awaiting Dispatch", "Awaiting Delivery"];
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
@@ -114,7 +130,9 @@ function ManagerQr() {
                 {getDisplayedData().map((qr, idx) => (
                   <div
                     key={idx}
-                    className="border border-gray-200 rounded-lg p-4 bg-white hover:border-green-500 hover:shadow-md transition"
+                    className={`border border-gray-200 rounded-lg p-4 bg-white hover:border-green-500 hover:shadow-md transition ${
+                      activeSection === "requests" && showDropdown === idx ? "pb-8" : ""
+                    }`}
                   >
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 border border-gray-300 rounded bg-white flex items-center justify-center">
@@ -127,14 +145,43 @@ function ManagerQr() {
                         </div>
                         <p className="text-xs text-gray-600 mb-1">{qr.title}</p>
                         <p className="text-xs text-gray-500 mb-2">{qr.description}</p>
-                        <span className="text-xs font-medium text-green-700 bg-green-50 px-2 py-1 rounded">
-                          {qr.terminal}
-                        </span>
-                        {/* Show tick and request status only in requests tab */}
+                        {activeSection === "active" && (
+                          <span className="text-xs font-medium text-green-700 bg-green-50 px-2 py-1 rounded">
+                            {qr.terminal}
+                          </span>
+                        )}
                         {activeSection === "requests" && qr.status && (
-                          <div className="flex items-center gap-2 mt-2 text-green-600 text-xs font-medium">
-                            <CheckCircle2 size={14} />
-                            {qr.status}
+                          <div className="relative">
+                            <button
+                              className="flex items-center gap-2 text-green-600 text-xs font-medium bg-green-50 px-2 py-1 rounded hover:bg-green-100 transition"
+                              onClick={() => setShowDropdown(showDropdown === idx ? null : idx)}
+                            >
+                              <CheckCircle2 size={14} />
+                              {qr.status}
+                              <ChevronDown size={14} className="ml-1" />
+                            </button>
+                            {showDropdown === idx && (
+                              <div className="mt-2 space-y-1">
+                                {statusOptions.map((option, optionIdx) => (
+                                  <label
+                                    key={optionIdx}
+                                    className="flex items-center gap-2 px-4 py-1 text-xs text-gray-700 hover:bg-gray-100 rounded cursor-pointer"
+                                  >
+                                    <input
+                                      type="radio"
+                                      name={`status-${idx}`}
+                                      checked={option === qr.status || selectedStatus === option}
+                                      onChange={() => {
+                                        setSelectedStatus(option); // Update selected status
+                                        setShowDropdown(null); // Close dropdown after selection
+                                      }}
+                                      className="form-radio h-4 w-4 text-green-600"
+                                    />
+                                    {option}
+                                  </label>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
