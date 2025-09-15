@@ -13,7 +13,7 @@ const Dashboard = () => {
           <div className="text-white">
             <h2 className="text-4xl font-bold">Pay ₹1/month* for the QPay POS Device</h2>
             <p className="text-lg">One device for accepting all modes of payments</p>
-            <button className="mt-2 bg-white text-[#42794A] px-4 py-2 rounded-lg">
+            <button className="mt-2 bg-white text-[#42794A] px-4 py-2  rounded-lg">
               Download App Now!
             </button>
           </div>

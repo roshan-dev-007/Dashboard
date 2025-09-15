@@ -1,0 +1,5 @@
+- [ ] Update App.jsx layout for responsive sidebar margin
+- [ ] Review and enhance sidebar responsiveness if needed
+- [ ] Review and enhance navbar responsiveness if needed
+- [ ] Review and enhance history component responsiveness if needed
+- [ ] Test on different screen sizes
